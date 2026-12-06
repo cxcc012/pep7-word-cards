@@ -1,0 +1,46 @@
+{
+  "name": "pep7-word-cards",
+  "version": "1.0.0",
+  "description": "人教版PEP七年级上册英语单词卡片（离线版）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.pep7.wordcards",
+    "productName": "PEP7单词卡片",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json",
+      "audio/**/*"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PEP7单词卡片",
+      "artifactName": "PEP7单词卡片_安装程序.exe",
+      "uninstallDisplayName": "人教版PEP七上英语单词卡片"
+    },
+    "portable": {
+      "artifactName": "PEP7单词卡片_便携版.exe"
+    },
+    "asar": true
+  }
+}

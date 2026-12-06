@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+failed.txt
+words.json
+extract_words.js
+download_mp3.js
