@@ -34,20 +34,14 @@
     min-height:100%;
     display:flex;flex-direction:column;align-items:center;
   }
-  .wrap{
-    width:100%;
-    max-width:1200px;
-    padding:24px clamp(16px, 4vw, 60px) 40px;
-    /* 流式字体基数：窗口越大字越大 */
-    font-size:clamp(14px, 1vw, 18px);
-  }
+  .wrap{width:100%;max-width:clamp(520px,60vw,1200px);padding:clamp(10px,2vh,24px) clamp(12px,3vw,32px) clamp(20px,4vh,36px);}
 
-  header.top{text-align:center;padding:8px 0 18px;position:relative;}
-  header.top h1{font-size:clamp(20px, 2.2vw, 32px);font-weight:800;letter-spacing:.5px;}
-  header.top p{font-size:clamp(13px, 1vw, 16px);color:var(--muted);margin-top:6px;}
+  header.top{text-align:center;padding:8px 0 14px;position:relative;}
+  header.top h1{font-size:clamp(18px,2.2vw,28px);font-weight:800;letter-spacing:.5px;}
+  header.top p{font-size:clamp(12px,1.2vw,15px);color:var(--muted);margin-top:4px;}
   .theme-btn{
-    position:absolute;right:0;top:8px;width:clamp(36px,3vw,48px);height:clamp(36px,3vw,48px);border-radius:14px;
-    border:1px solid var(--line);background:var(--card);font-size:clamp(16px,1.5vw,22px);cursor:pointer;
+    position:absolute;right:0;top:8px;width:40px;height:40px;border-radius:14px;
+    border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;
     display:flex;align-items:center;justify-content:center;
   }
 
@@ -67,59 +61,59 @@
   body.dark .chip{background:#17223a;color:#93c5fd;border-color:var(--line);}
 
   /* 进度 */
-  .progress-row{display:flex;align-items:center;gap:10px;margin:10px 2px 14px;}
-  .progress-bar{flex:1;height:clamp(8px,1vh,12px);border-radius:999px;background:#dbe4f3;overflow:hidden;}
+  .progress-row{display:flex;align-items:center;gap:10px;margin:10px 2px 12px;}
+  .progress-bar{flex:1;height:8px;border-radius:999px;background:#dbe4f3;overflow:hidden;}
   .progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:999px;transition:width .3s;}
-  .progress-txt{font-size:clamp(12px,1vw,15px);color:var(--muted);white-space:nowrap;}
+  .progress-txt{font-size:12px;color:var(--muted);white-space:nowrap;}
 
   /* 单元筛选 */
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;}
   .tabs::-webkit-scrollbar{display:none;}
   .tab{
-    flex:0 0 auto;font-size:clamp(13px,1.1vw,16px);padding:clamp(7px,0.8vh,10px) clamp(13px,1.3vw,18px);border-radius:999px;
+    flex:0 0 auto;font-size:13px;padding:7px 13px;border-radius:999px;
     border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;white-space:nowrap;
   }
   .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;}
 
-  /* 卡片：高度随窗口高度流式 */
-  .card-stage{position:relative;width:100%;height:clamp(340px, 46vh, 560px);margin:8px 0 18px;perspective:1200px;}
+  /* 卡片 */
+  .card-stage{position:relative;width:100%;height:clamp(340px,46vh,560px);margin:6px 0 16px;perspective:1200px;}
   .card{
     position:absolute;inset:0;cursor:pointer;transform-style:preserve-3d;
     transition:transform .5s cubic-bezier(.4,.2,.2,1);
   }
   .card.flipped{transform:rotateY(180deg);}
   .face{
-    position:absolute;inset:0;border-radius:clamp(20px,2vw,28px);background:var(--card);
+    position:absolute;inset:0;border-radius:24px;background:var(--card);
     box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(24px,3vh,40px) clamp(20px,3vw,40px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;
     text-align:center;
   }
   .face.front{background:linear-gradient(160deg,#ffffff 0%,#f2f7ff 100%);}
   .face.back{background:linear-gradient(160deg,#3b82f6 0%,#2563d8 100%);color:#fff;transform:rotateY(180deg);}
-  .badge{font-size:clamp(12px,1vw,14px);color:#fff;background:var(--primary);padding:3px 12px;border-radius:999px;margin-bottom:clamp(12px,2vh,20px);}
+  .badge{font-size:12px;color:#fff;background:var(--primary);padding:3px 10px;border-radius:999px;margin-bottom:16px;}
   .face.back .badge{background:rgba(255,255,255,.22);}
-  .word{font-size:clamp(34px,4.5vw,56px);font-weight:800;line-height:1.25;word-break:break-word;}
-  .face.back .word{font-size:clamp(26px,3.2vw,40px);}
-  .ipa{font-size:clamp(17px,1.6vw,22px);color:var(--muted);margin-top:clamp(10px,1.5vh,16px);}
+  .word{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.25;word-break:break-word;}
+  .face.back .word{font-size:clamp(22px,3vw,36px);}
+  .ipa{font-size:clamp(14px,1.6vw,20px);color:var(--muted);margin-top:12px;}
   .face.back .ipa{color:rgba(255,255,255,.85);}
-  .pos{font-size:clamp(13px,1.1vw,16px);color:var(--primary);margin-top:clamp(8px,1.2vh,12px);}
-  .zh{font-size:clamp(24px,2.6vw,36px);font-weight:700;line-height:1.5;word-break:break-word;}
-  .hint{position:absolute;bottom:clamp(12px,2vh,20px);font-size:clamp(12px,1vw,14px);color:#9ca3af;}
+  .pos{font-size:clamp(12px,1.2vw,15px);color:var(--primary);margin-top:10px;}
+  .zh{font-size:clamp(20px,2.8vw,34px);font-weight:700;line-height:1.5;word-break:break-word;}
+  .hint{position:absolute;bottom:16px;font-size:12px;color:#9ca3af;}
   .face.back .hint{color:rgba(255,255,255,.7);}
 
   /* 导航按钮 */
-  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
   .nav-btn{
-    width:clamp(44px,3.5vw,56px);height:clamp(44px,3.5vw,56px);border-radius:16px;border:1px solid var(--line);background:#fff;
-    font-size:clamp(20px,1.8vw,26px);color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    width:clamp(40px,4.5vw,58px);height:clamp(40px,4.5vw,58px);border-radius:16px;border:1px solid var(--line);background:#fff;
+    font-size:clamp(18px,2vw,24px);color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;
   }
   .nav-btn:active{transform:scale(.95);}
-  .counter{font-size:clamp(14px,1.2vw,18px);color:var(--muted);}
+  .counter{font-size:14px;color:var(--muted);}
 
   /* 标记按钮 */
   .mark-row{display:flex;gap:12px;}
   .mark-btn{
-    flex:1;height:clamp(50px,6vh,64px);border-radius:18px;border:none;font-size:clamp(16px,1.4vw,20px);font-weight:700;cursor:pointer;
+    flex:1;height:clamp(48px,6vh,66px);border-radius:18px;border:none;font-size:clamp(14px,1.6vw,19px);font-weight:700;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
   .mark-btn.unknown{background:#fef2f2;color:var(--red);border:1px solid #fecaca;}
@@ -127,26 +121,26 @@
   .mark-btn:active{transform:scale(.97);}
 
   /* 工具行 */
-  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
   .tool-btn{
-    flex:1 1 42%;height:clamp(42px,5vh,52px);border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--muted);
-    font-size:clamp(13px,1.1vw,16px);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    flex:1 1 42%;height:42px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--muted);
+    font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
   }
   .tool-btn.on{background:#fff7ed;color:#ea580c;border-color:#fed7aa;}
 
-  .stats{display:flex;justify-content:center;gap:clamp(18px,3vw,32px);margin-top:18px;font-size:clamp(13px,1.1vw,16px);color:var(--muted);}
+  .stats{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:13px;color:var(--muted);}
   .stats b{color:var(--text);}
   .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px;}
 
   /* 自选模式提示条 */
-  .chip{display:none;align-items:center;gap:6px;margin:0 2px 12px;font-size:clamp(13px,1.1vw,15px);color:var(--primary);background:#eff6ff;border:1px solid #bfdbfe;padding:7px 12px;border-radius:12px;width:fit-content;}
+  .chip{display:none;align-items:center;gap:6px;margin:0 2px 10px;font-size:13px;color:var(--primary);background:#eff6ff;border:1px solid #bfdbfe;padding:7px 12px;border-radius:12px;width:fit-content;}
   .chip b{color:var(--primary-dark);}
   .chip .exit{margin-left:4px;cursor:pointer;font-weight:700;color:var(--muted);}
 
   /* 自选面板 */
   .panel-mask{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:none;}
-  .panel-box{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:min(520px, 92vw);height:100%;background:var(--bg);display:flex;flex-direction:column;z-index:51;}
-  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-size:clamp(17px,1.4vw,20px);font-weight:800;}
+  .panel-box{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:min(520px,92vw);height:100%;background:var(--bg);display:flex;flex-direction:column;z-index:51;}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-size:17px;font-weight:800;}
   .panel-head button{border:none;background:none;font-size:20px;color:var(--muted);cursor:pointer;}
   .panel-search{margin:0 16px 10px;height:42px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:15px;background:#fff;outline:none;}
   .panel-actions{display:flex;gap:10px;padding:0 16px 10px;}
@@ -166,13 +160,13 @@
   .panel-foot .start{flex:1.4;border:none;background:var(--primary);color:#fff;}
 
   /* 朗读按钮 */
-  .speak-btn{margin-top:clamp(12px,2vh,18px);width:clamp(40px,3vw,50px);height:clamp(40px,3vw,50px);border-radius:50%;border:1px solid var(--line);background:#fff;font-size:clamp(17px,1.4vw,22px);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .speak-btn{margin-top:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   .speak-btn:active{transform:scale(.92);}
   .face.back .speak-btn{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);}
 
   /* 正面语言切换 */
-  .lang-toggle{display:flex;gap:8px;margin:0 2px 14px;}
-  .lang-toggle button{flex:1;height:clamp(38px,4.5vh,48px);border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:clamp(13px,1.1vw,16px);cursor:pointer;}
+  .lang-toggle{display:flex;gap:8px;margin:0 2px 12px;}
+  .lang-toggle button{flex:1;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;cursor:pointer;}
   .lang-toggle button.on{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600;}
 </style>
 </head>
@@ -680,39 +674,30 @@ function tts(text){
   speechSynthesis.speak(u);
 }
 
-// 单词转本地MP3文件名：小写、非字母数字转下划线
-function toLocalMp3(text){
-  return "audio/" + text.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"") + ".mp3";
-}
+// 特殊字符单词的本地文件名映射
+const FILE_MAP = {
+  "a lot of / lots of": "a lot of_or lots of.mp3",
+  "How about …?": "How about ....mp3"
+};
 
-// 缓存已确认存在的本地MP3，避免重复404
-const mp3Cache = {};
+function localFileFor(text){
+  if(FILE_MAP[text]) return "audio/" + FILE_MAP[text];
+  // 检查是否有本地 mp3
+  return "audio/" + text + ".mp3";
+}
 
 function speak(text){
   if(!text) return;
-  if(!audioEl) audioEl = new Audio();
-  speechSynthesis.cancel();
-
-  const localPath = toLocalMp3(text);
-
-  // 已经知道本地有这个MP3，直接播放
-  if(mp3Cache[localPath]){
-    audioEl.src = localPath;
-    audioEl.play().catch(()=>tts(text));
-    return;
-  }
-
-  // 先尝试本地MP3（离线可用）
-  audioEl.src = localPath;
-  audioEl.play().then(()=>{
-    mp3Cache[localPath] = true;
-  }).catch(()=>{
-    // 本地没有，回退到在线有道词典
-    try{
+  try{
+    if(!audioEl) audioEl = new Audio();
+    // 优先本地 MP3
+    audioEl.src = localFileFor(text);
+    audioEl.play().catch(()=>{
+      // 本地失败 → 在线有道词典
       audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
       audioEl.play().catch(()=>tts(text));
-    }catch(e){ tts(text); }
-  });
+    });
+  }catch(e){ tts(text); }
 }
 
 /* ============ 正面语言 ============ */
