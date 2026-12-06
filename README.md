@@ -17,7 +17,7 @@
 
 ## 下载使用
 
-打开 [releases](releases/) 目录，二选一：
+打开 [Releases 页面](https://github.com/cxcc012/pep7-word-cards/releases)，下载最新版本，二选一：
 
 | 文件 | 说明 |
 |---|---|
