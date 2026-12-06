@@ -25,6 +25,8 @@
     "files": [
       "main.js",
       "index.html",
+      "g4.html",
+      "g7.html",
       "package.json",
       "audio/**/*"
     ],

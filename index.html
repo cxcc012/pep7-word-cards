@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>人教版 PEP 七年级上册 · 英语单词卡片</title>
+<title>人教版 PEP 英语单词卡片</title>
 <style>
+
   :root{
     --bg:#eef3fb;
     --card:#ffffff;
@@ -34,11 +35,11 @@
     min-height:100%;
     display:flex;flex-direction:column;align-items:center;
   }
-  .wrap{width:100%;max-width:clamp(520px,60vw,1200px);padding:clamp(10px,2vh,24px) clamp(12px,3vw,32px) clamp(20px,4vh,36px);}
+  .wrap{width:100%;max-width:520px;padding:16px 16px 28px;}
 
   header.top{text-align:center;padding:8px 0 14px;position:relative;}
-  header.top h1{font-size:clamp(18px,2.2vw,28px);font-weight:800;letter-spacing:.5px;}
-  header.top p{font-size:clamp(12px,1.2vw,15px);color:var(--muted);margin-top:4px;}
+  header.top h1{font-size:20px;font-weight:800;letter-spacing:.5px;}
+  header.top p{font-size:13px;color:var(--muted);margin-top:4px;}
   .theme-btn{
     position:absolute;right:0;top:8px;width:40px;height:40px;border-radius:14px;
     border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;
@@ -76,7 +77,7 @@
   .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;}
 
   /* 卡片 */
-  .card-stage{position:relative;width:100%;height:clamp(340px,46vh,560px);margin:6px 0 16px;perspective:1200px;}
+  .card-stage{position:relative;width:100%;height:clamp(340px,46vh,430px);margin:6px 0 16px;perspective:1200px;}
   .card{
     position:absolute;inset:0;cursor:pointer;transform-style:preserve-3d;
     transition:transform .5s cubic-bezier(.4,.2,.2,1);
@@ -92,20 +93,20 @@
   .face.back{background:linear-gradient(160deg,#3b82f6 0%,#2563d8 100%);color:#fff;transform:rotateY(180deg);}
   .badge{font-size:12px;color:#fff;background:var(--primary);padding:3px 10px;border-radius:999px;margin-bottom:16px;}
   .face.back .badge{background:rgba(255,255,255,.22);}
-  .word{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.25;word-break:break-word;}
-  .face.back .word{font-size:clamp(22px,3vw,36px);}
-  .ipa{font-size:clamp(14px,1.6vw,20px);color:var(--muted);margin-top:12px;}
+  .word{font-size:34px;font-weight:800;line-height:1.25;word-break:break-word;}
+  .face.back .word{font-size:26px;}
+  .ipa{font-size:17px;color:var(--muted);margin-top:12px;}
   .face.back .ipa{color:rgba(255,255,255,.85);}
-  .pos{font-size:clamp(12px,1.2vw,15px);color:var(--primary);margin-top:10px;}
-  .zh{font-size:clamp(20px,2.8vw,34px);font-weight:700;line-height:1.5;word-break:break-word;}
+  .pos{font-size:13px;color:var(--primary);margin-top:10px;}
+  .zh{font-size:24px;font-weight:700;line-height:1.5;word-break:break-word;}
   .hint{position:absolute;bottom:16px;font-size:12px;color:#9ca3af;}
   .face.back .hint{color:rgba(255,255,255,.7);}
 
   /* 导航按钮 */
   .nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
   .nav-btn{
-    width:clamp(40px,4.5vw,58px);height:clamp(40px,4.5vw,58px);border-radius:16px;border:1px solid var(--line);background:#fff;
-    font-size:clamp(18px,2vw,24px);color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:16px;border:1px solid var(--line);background:#fff;
+    font-size:20px;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;
   }
   .nav-btn:active{transform:scale(.95);}
   .counter{font-size:14px;color:var(--muted);}
@@ -113,7 +114,7 @@
   /* 标记按钮 */
   .mark-row{display:flex;gap:12px;}
   .mark-btn{
-    flex:1;height:clamp(48px,6vh,66px);border-radius:18px;border:none;font-size:clamp(14px,1.6vw,19px);font-weight:700;cursor:pointer;
+    flex:1;height:54px;border-radius:18px;border:none;font-size:16px;font-weight:700;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
   .mark-btn.unknown{background:#fef2f2;color:var(--red);border:1px solid #fecaca;}
@@ -139,7 +140,7 @@
 
   /* 自选面板 */
   .panel-mask{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:none;}
-  .panel-box{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:min(520px,92vw);height:100%;background:var(--bg);display:flex;flex-direction:column;z-index:51;}
+  .panel-box{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:520px;height:100%;background:var(--bg);display:flex;flex-direction:column;z-index:51;}
   .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-size:17px;font-weight:800;}
   .panel-head button{border:none;background:none;font-size:20px;color:var(--muted);cursor:pointer;}
   .panel-search{margin:0 16px 10px;height:42px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:15px;background:#fff;outline:none;}
@@ -168,758 +169,75 @@
   .lang-toggle{display:flex;gap:8px;margin:0 2px 12px;}
   .lang-toggle button{flex:1;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;cursor:pointer;}
   .lang-toggle button.on{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600;}
+
+  /* 首页年级选择 */
+  .home-cards{display:flex;flex-direction:column;gap:16px;padding-top:26px;}
+  .home-card{
+    border:1px solid var(--line);background:var(--card);border-radius:24px;
+    padding:26px 22px;text-align:left;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .home-card:active{transform:scale(.98);}
+  .home-card .hc-title{font-size:22px;font-weight:800;}
+  .home-card .hc-sub{font-size:13px;color:var(--muted);margin-top:6px;}
+  .home-card .hc-count{font-size:13px;color:var(--primary);margin-top:12px;font-weight:600;}
+  .back-btn{
+    position:absolute;left:0;top:8px;height:40px;padding:0 14px;border-radius:14px;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font-size:14px;cursor:pointer;display:flex;align-items:center;gap:4px;
+  }
+  .theme-btn.fixed{position:fixed;right:16px;top:16px;z-index:60;}
+
+  /* ===== 桌面端自适应 ===== */
+  @media (min-width:768px){
+    .wrap{max-width:720px;padding:28px 24px 40px;}
+    header.top h1{font-size:26px;}
+    header.top p{font-size:14px;}
+    .card-stage{height:430px;}
+    .word{font-size:44px;}
+    .face.back .word{font-size:32px;}
+    .zh{font-size:28px;}
+    .ipa{font-size:18px;}
+    .pos{font-size:14px;}
+    .nav-btn{width:52px;height:52px;font-size:24px;}
+    .mark-btn{height:58px;font-size:17px;}
+    .tool-btn{flex:1 1 22%;height:44px;}
+    .panel-box{
+      max-width:600px;top:50%;height:min(760px,88vh);
+      transform:translate(-50%,-50%);border-radius:24px;overflow:hidden;
+    }
+  }
+
+.home-card{text-decoration:none;color:var(--text);display:block;}
 </style>
 </head>
 <body>
-<div class="wrap">
+<button class="theme-btn fixed" id="themeToggle" aria-label="切换深浅色">🌙</button>
+<div class="wrap" id="homeView">
   <header class="top">
-    <button class="theme-btn" id="themeToggle" aria-label="切换深浅色">🌙</button>
-    <h1>📘 人教版 PEP 七上英语单词卡片</h1>
-    <p>2026 现行教材（2024 修订版）· 点击卡片翻面看释义</p>
+    <h1>📘 人教版 PEP 英语单词卡片</h1>
+    <p>选择年级开始背诵 · 点击卡片翻面看释义</p>
   </header>
-
-  <div class="progress-row">
-    <div class="progress-bar"><i id="bar"></i></div>
-    <div class="progress-txt" id="progressTxt">0 / 0</div>
-  </div>
-
-  <div class="tabs" id="tabs"></div>
-  <div class="tabs" id="posTabs"></div>
-  <div class="lang-toggle">
-    <button id="frontEn">正面 · 英文</button>
-    <button id="frontZh">正面 · 中文</button>
-  </div>
-  <div class="chip" id="customChip">自选模式 · 已选 <b id="chipCount">0</b> 词 <span class="exit" id="chipExit">✕ 退出</span></div>
-
-  <div class="card-stage" id="stage">
-    <div class="empty" id="empty" style="display:none;position:absolute;inset:0;flex-direction:column;gap:8px;justify-content:center;">🎉 这一组没有需要复习的单词<br>换个单元，或关闭「只看不熟的」</div>
-    <div class="card" id="card">
-      <div class="face front">
-        <span class="badge" id="frontUnit"></span>
-        <div class="word" id="frontWord"></div>
-        <button class="speak-btn" id="frontSpeak" aria-label="朗读">🔊</button>
-        <div class="ipa" id="frontIpa"></div>
-        <div class="pos" id="frontPos"></div>
-        <div class="hint">点卡片查看中文释义</div>
-      </div>
-      <div class="face back">
-        <span class="badge" id="backUnit"></span>
-        <div class="word" id="backWord"></div>
-        <button class="speak-btn" id="backSpeak" aria-label="朗读">🔊</button>
-        <div class="zh" id="backZh"></div>
-        <div class="hint">再点卡片返回英文</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav-row">
-    <button class="nav-btn" id="prev" aria-label="上一个">‹</button>
-    <div class="counter" id="counter"></div>
-    <button class="nav-btn" id="next" aria-label="下一个">›</button>
-  </div>
-
-  <div class="mark-row">
-    <button class="mark-btn unknown" id="markUnknown">✗ 不认识</button>
-    <button class="mark-btn known" id="markKnown">✓ 认识</button>
-  </div>
-
-  <div class="tools">
-    <button class="tool-btn" id="pickWords">☑ 自选单词</button>
-    <button class="tool-btn" id="shuffle">🔀 打乱顺序</button>
-    <button class="tool-btn" id="reviewOnly">📌 只看不熟的</button>
-    <button class="tool-btn" id="reset">♻ 重置标记</button>
-  </div>
-
-  <div class="stats">
-    <span>认识 <b id="statKnown">0</b></span>
-    <span>不认识 <b id="statUnknown">0</b></span>
-    <span>共 <b id="statTotal">0</b> 词</span>
+  <div class="home-cards">
+    <a class="home-card" href="g7.html">
+      <div class="hc-title">七年级上册</div>
+      <div class="hc-sub">人教 PEP · 2026 现行教材（2024 修订版）</div>
+      <div class="hc-count">共 271 词</div>
+    </a>
+    <a class="home-card" href="g4.html">
+      <div class="hc-title">四年级上册</div>
+      <div class="hc-sub">人教 PEP 三年级起点 · 新版</div>
+      <div class="hc-count">共 116 词</div>
+    </a>
   </div>
 </div>
-
-<!-- ===== 自选单词面板 ===== -->
-<div class="panel-mask" id="panelMask"></div>
-<div class="panel-box" id="panelBox" style="display:none;">
-  <div class="panel-head">
-    <span>☑ 勾选要背的单词</span>
-    <button id="panelClose" aria-label="关闭">✕</button>
-  </div>
-  <input class="panel-search" id="panelSearch" type="text" placeholder="搜索英文或中文…">
-  <div class="panel-actions">
-    <button id="panelAll">全选当前结果</button>
-    <button id="panelClear">清空当前结果</button>
-  </div>
-  <div class="tabs" id="panelPosTabs" style="padding:0 16px 10px;"></div>
-  <div class="panel-list" id="panelList"></div>
-  <div class="panel-foot">
-    <span class="pf-count">已选 <b id="panelCount">0</b> 词</span>
-    <button class="cancel" id="panelCancel">取消</button>
-    <button class="start" id="panelStart">开始背诵</button>
-  </div>
-</div>
-
 <script>
-/* ============ 词表数据：en 英文 / ipa 音标 / pos 词性 / zh 释义 / unit 单元 ============ */
-const UNITS = [
-  {key:"all", label:"全部"},
-  {key:"s1", label:"Starter 1"},
-  {key:"s2", label:"Starter 2"},
-  {key:"s3", label:"Starter 3"},
-  {key:"u1", label:"Unit 1"},
-  {key:"u2", label:"Unit 2"},
-  {key:"u3", label:"Unit 3"},
-  {key:"u4", label:"Unit 4"},
-  {key:"u5", label:"Unit 5"},
-  {key:"u6", label:"Unit 6"},
-  {key:"u7", label:"Unit 7"},
-];
-
-const WORDS = [
-  // Starter Unit 1 Hello!
-  {en:"unit", ipa:"/ˈjuːnɪt/", pos:"n.", zh:"单元", unit:"s1"},
-  {en:"starter unit", ipa:"/ˈstɑːtə(r) ˈjuːnɪt/", pos:"短语", zh:"过渡单元", unit:"s1"},
-  {en:"section", ipa:"/ˈsekʃn/", pos:"n.", zh:"部分；地区", unit:"s1"},
-  {en:"greet", ipa:"/ɡriːt/", pos:"v.", zh:"招呼；问候", unit:"s1"},
-  {en:"each", ipa:"/iːtʃ/", pos:"adj. & pron.", zh:"每个；各自", unit:"s1"},
-  {en:"other", ipa:"/ˈʌðə(r)/", pos:"pron. / adj.", zh:"另外的人(或物)；其他的", unit:"s1"},
-  {en:"each other", ipa:"/iːtʃ ˈʌðə(r)/", pos:"短语", zh:"互相；彼此", unit:"s1"},
-  {en:"oh", ipa:"/əʊ/", pos:"interj.", zh:"哦；啊", unit:"s1"},
-  {en:"everyone", ipa:"/ˈevriwʌn/", pos:"pron.", zh:"每人；所有人", unit:"s1"},
-  {en:"start", ipa:"/stɑːt/", pos:"v.", zh:"开始；着手", unit:"s1"},
-  {en:"conversation", ipa:"/ˌkɒnvəˈseɪʃn/", pos:"n.", zh:"谈话；交谈", unit:"s1"},
-  {en:"spell", ipa:"/spel/", pos:"v.", zh:"用字母拼；拼写", unit:"s1"},
-  {en:"bell", ipa:"/bel/", pos:"n.", zh:"铃(声)；钟(声)", unit:"s1"},
-
-  // Starter Unit 2 Keep Tidy!
-  {en:"bottle", ipa:"/ˈbɒtl/", pos:"n.", zh:"瓶子", unit:"s2"},
-  {en:"eraser", ipa:"/ɪˈreɪzə(r)/", pos:"n.", zh:"橡皮", unit:"s2"},
-  {en:"key", ipa:"/kiː/", pos:"n.", zh:"钥匙；关键", unit:"s2"},
-  {en:"thing", ipa:"/θɪŋ/", pos:"n.", zh:"东西；事情", unit:"s2"},
-  {en:"need", ipa:"/niːd/", pos:"v. & n.", zh:"需要", unit:"s2"},
-  {en:"you're welcome", ipa:"/jɔː(r) ˈwelkəm/", pos:"短语", zh:"别客气；不用谢", unit:"s2"},
-
-  // Starter Unit 3 Welcome!
-  {en:"fun", ipa:"/fʌn/", pos:"n. / adj.", zh:"乐趣；快乐；有趣的", unit:"s3"},
-  {en:"yard", ipa:"/jɑːd/", pos:"n.", zh:"院子；园圃", unit:"s3"},
-  {en:"carrot", ipa:"/ˈkærət/", pos:"n.", zh:"胡萝卜", unit:"s3"},
-  {en:"goose", ipa:"/ɡuːs/", pos:"n. (pl. geese)", zh:"鹅", unit:"s3"},
-  {en:"count", ipa:"/kaʊnt/", pos:"v.", zh:"数数", unit:"s3"},
-  {en:"another", ipa:"/əˈnʌðə(r)/", pos:"adj. & pron.", zh:"另一；又一(人或事物)", unit:"s3"},
-  {en:"else", ipa:"/els/", pos:"adv.", zh:"其他的；别的", unit:"s3"},
-  {en:"circle", ipa:"/ˈsɜːkl/", pos:"v. / n.", zh:"圈出；圆形；圆圈", unit:"s3"},
-  {en:"look at", ipa:"/lʊk æt/", pos:"短语", zh:"看；瞧", unit:"s3"},
-
-  // Unit 1 You and Me
-  {en:"make friends", ipa:"/meɪk frendz/", pos:"短语", zh:"交朋友", unit:"u1"},
-  {en:"get to know", ipa:"/ɡet tə nəʊ/", pos:"短语", zh:"认识；了解", unit:"u1"},
-  {en:"full", ipa:"/fʊl/", pos:"adj.", zh:"完整的；满的", unit:"u1"},
-  {en:"full name", ipa:"/fʊl neɪm/", pos:"短语", zh:"全名", unit:"u1"},
-  {en:"grade", ipa:"/ɡreɪd/", pos:"n.", zh:"年级；等级", unit:"u1"},
-  {en:"last name", ipa:"/lɑːst neɪm/", pos:"短语", zh:"姓氏", unit:"u1"},
-  {en:"classmate", ipa:"/ˈklɑːsmeɪt/", pos:"n.", zh:"同班同学", unit:"u1"},
-  {en:"class teacher", ipa:"/klɑːs ˈtiːtʃə(r)/", pos:"短语", zh:"班主任", unit:"u1"},
-  {en:"first name", ipa:"/fɜːst neɪm/", pos:"短语", zh:"名字", unit:"u1"},
-  {en:"mistake", ipa:"/mɪˈsteɪk/", pos:"n.", zh:"错误；失误", unit:"u1"},
-  {en:"country", ipa:"/ˈkʌntri/", pos:"n.", zh:"国家", unit:"u1"},
-  {en:"same", ipa:"/seɪm/", pos:"adj.", zh:"相同的", unit:"u1"},
-  {en:"twin", ipa:"/twɪn/", pos:"n. / adj.", zh:"双胞胎之一(的)", unit:"u1"},
-  {en:"both", ipa:"/bəʊθ/", pos:"adj. & pron.", zh:"两个；两个都", unit:"u1"},
-  {en:"band", ipa:"/bænd/", pos:"n.", zh:"乐队", unit:"u1"},
-  {en:"pot", ipa:"/pɒt/", pos:"n.", zh:"锅", unit:"u1"},
-  {en:"a lot", ipa:"/ə lɒt/", pos:"短语", zh:"很；非常", unit:"u1"},
-  {en:"tofu", ipa:"/ˈtəʊfuː/", pos:"n.", zh:"豆腐", unit:"u1"},
-  {en:"parrot", ipa:"/ˈpærət/", pos:"n.", zh:"鹦鹉", unit:"u1"},
-  {en:"guitar", ipa:"/ɡɪˈtɑː(r)/", pos:"n.", zh:"吉他", unit:"u1"},
-  {en:"tennis", ipa:"/ˈtenɪs/", pos:"n.", zh:"网球运动", unit:"u1"},
-  {en:"page", ipa:"/peɪdʒ/", pos:"n.", zh:"页面；(书刊或纸张)页", unit:"u1"},
-  {en:"post", ipa:"/pəʊst/", pos:"n. / v.", zh:"帖子；邮政；邮寄；发布", unit:"u1"},
-  {en:"even", ipa:"/ˈiːvn/", pos:"adv.", zh:"甚至；连；愈加", unit:"u1"},
-  {en:"hey", ipa:"/heɪ/", pos:"interj.", zh:"嘿；喂", unit:"u1"},
-  {en:"play the guitar", ipa:"/pleɪ ðə ɡɪˈtɑː(r)/", pos:"短语", zh:"弹吉他", unit:"u1"},
-  {en:"would", ipa:"/wʊd; wəd/", pos:"modal v.", zh:"想；将会", unit:"u1"},
-  {en:"would ('d) like to", ipa:"/wʊd laɪk tuː/", pos:"短语", zh:"表示愿意；喜欢", unit:"u1"},
-  {en:"information", ipa:"/ˌɪnfəˈmeɪʃn/", pos:"n.", zh:"信息；消息", unit:"u1"},
-  {en:"hobby", ipa:"/ˈhɒbi/", pos:"n.", zh:"业余爱好", unit:"u1"},
-  {en:"re", ipa:"/riː/", pos:"prep.", zh:"(用于回复电子邮件)关于；事由", unit:"u1"},
-
-  // Unit 2 We're Family
-  {en:"mean", ipa:"/miːn/", pos:"v.", zh:"意思是；打算", unit:"u2"},
-  {en:"husband", ipa:"/ˈhʌzbənd/", pos:"n.", zh:"丈夫", unit:"u2"},
-  {en:"bat", ipa:"/bæt/", pos:"n.", zh:"球棒；球拍", unit:"u2"},
-  {en:"ping-pong bat", ipa:"/ˈpɪŋpɒŋ bæt/", pos:"短语", zh:"乒乓球拍", unit:"u2"},
-  {en:"play ping-pong", ipa:"/pleɪ ˈpɪŋpɒŋ/", pos:"短语", zh:"打乒乓球", unit:"u2"},
-  {en:"every day", ipa:"/ˈevri deɪ/", pos:"短语", zh:"每天", unit:"u2"},
-  {en:"together", ipa:"/təˈɡeðə(r)/", pos:"adv.", zh:"在一起；共同", unit:"u2"},
-  {en:"fishing rod", ipa:"/ˈfɪʃɪŋ rɒd/", pos:"短语", zh:"钓竿", unit:"u2"},
-  {en:"spend", ipa:"/spend/", pos:"v.", zh:"花(时间、钱等)", unit:"u2"},
-  {en:"a lot of / lots of", ipa:"/ə lɒt ɒv/", pos:"短语", zh:"大量；许多", unit:"u2"},
-  {en:"really", ipa:"/ˈriːəli/", pos:"adv.", zh:"非常；确实；真正地", unit:"u2"},
-  {en:"member", ipa:"/ˈmembə(r)/", pos:"n.", zh:"成员；会员", unit:"u2"},
-  {en:"activity", ipa:"/ækˈtɪvəti/", pos:"n.", zh:"活动", unit:"u2"},
-  {en:"chess", ipa:"/tʃes/", pos:"n.", zh:"国际象棋", unit:"u2"},
-  {en:"Chinese chess", ipa:"/ˌtʃaɪˈniːz tʃes/", pos:"短语", zh:"中国象棋", unit:"u2"},
-  {en:"funny", ipa:"/ˈfʌni/", pos:"adj.", zh:"好笑的；奇怪的", unit:"u2"},
-  {en:"laugh", ipa:"/lɑːf/", pos:"v. / n.", zh:"笑；发笑；笑声", unit:"u2"},
-  {en:"different", ipa:"/ˈdɪfrənt/", pos:"adj.", zh:"不同的", unit:"u2"},
-  {en:"violin", ipa:"/ˌvaɪəˈlɪn/", pos:"n.", zh:"小提琴", unit:"u2"},
-  {en:"have fun", ipa:"/hæv fʌn/", pos:"短语", zh:"玩得高兴", unit:"u2"},
-  {en:"pink", ipa:"/pɪŋk/", pos:"adj. & n.", zh:"粉红色(的)", unit:"u2"},
-  {en:"hat", ipa:"/hæt/", pos:"n.", zh:"帽子", unit:"u2"},
-  {en:"handsome", ipa:"/ˈhænsəm/", pos:"adj.", zh:"英俊的", unit:"u2"},
-  {en:"knee", ipa:"/niː/", pos:"n.", zh:"膝；膝盖", unit:"u2"},
-  {en:"at night", ipa:"/æt naɪt/", pos:"短语", zh:"在夜晚", unit:"u2"},
-  {en:"in the middle", ipa:"/ɪn ðə ˈmɪdl/", pos:"短语", zh:"中间；中部", unit:"u2"},
-  {en:"grandparent", ipa:"/ˈɡrænpeərənt/", pos:"n.", zh:"祖父(母)；外祖父(母)", unit:"u2"},
-  {en:"grandchild", ipa:"/ˈɡræntʃaɪld/", pos:"n.", zh:"(外)孙子；(外)孙女", unit:"u2"},
-  {en:"son", ipa:"/sʌn/", pos:"n.", zh:"儿子", unit:"u2"},
-  {en:"next to", ipa:"/nekst tuː/", pos:"短语", zh:"紧邻；在……近旁", unit:"u2"},
-  {en:"hike", ipa:"/haɪk/", pos:"v. & n.", zh:"远足；徒步旅行", unit:"u2"},
-  {en:"go hiking", ipa:"/ɡəʊ ˈhaɪkɪŋ/", pos:"短语", zh:"远足；徒步旅行", unit:"u2"},
-
-  // Unit 3 My School
-  {en:"hall", ipa:"/hɔːl/", pos:"n.", zh:"礼堂；大厅", unit:"u3"},
-  {en:"dining hall", ipa:"/ˈdaɪnɪŋ hɔːl/", pos:"短语", zh:"餐厅", unit:"u3"},
-  {en:"in front of", ipa:"/ɪn frʌnt ɒv/", pos:"短语", zh:"在……前面", unit:"u3"},
-  {en:"building", ipa:"/ˈbɪldɪŋ/", pos:"n.", zh:"建筑物；房子", unit:"u3"},
-  {en:"across", ipa:"/əˈkrɒs/", pos:"prep. & adv.", zh:"过；穿过", unit:"u3"},
-  {en:"across from", ipa:"/əˈkrɒs frɒm/", pos:"短语", zh:"在……对面", unit:"u3"},
-  {en:"centre (= center)", ipa:"/ˈsentə(r)/", pos:"n.", zh:"中心；中央", unit:"u3"},
-  {en:"field", ipa:"/fiːld/", pos:"n.", zh:"场地；田地", unit:"u3"},
-  {en:"sports field", ipa:"/spɔːts fiːld/", pos:"短语", zh:"运动场", unit:"u3"},
-  {en:"gym", ipa:"/dʒɪm/", pos:"n.", zh:"体育馆；健身房", unit:"u3"},
-  {en:"office", ipa:"/ˈɒfɪs/", pos:"n.", zh:"办公室", unit:"u3"},
-  {en:"large", ipa:"/lɑːdʒ/", pos:"adj.", zh:"大的；大号的", unit:"u3"},
-  {en:"special", ipa:"/ˈspeʃl/", pos:"adj.", zh:"特别的；特殊的", unit:"u3"},
-  {en:"smart", ipa:"/smɑːt/", pos:"adj.", zh:"智能的；聪明的", unit:"u3"},
-  {en:"whiteboard", ipa:"/ˈwaɪtbɔːd/", pos:"n.", zh:"白板；白色书写板", unit:"u3"},
-  {en:"put up", ipa:"/pʊt ʌp/", pos:"短语", zh:"张贴；搭建", unit:"u3"},
-  {en:"important", ipa:"/ɪmˈpɔːtnt/", pos:"adj.", zh:"重要的", unit:"u3"},
-  {en:"notice", ipa:"/ˈnəʊtɪs/", pos:"n. / v.", zh:"通知；注意到；意识到", unit:"u3"},
-  {en:"locker", ipa:"/ˈlɒkə(r)/", pos:"n.", zh:"有锁存物柜；寄物柜", unit:"u3"},
-  {en:"drawer", ipa:"/drɔː(r)/", pos:"n.", zh:"抽屉", unit:"u3"},
-  {en:"at the back (of)", ipa:"/æt ðə bæk/", pos:"短语", zh:"在(……)后面", unit:"u3"},
-  {en:"corner", ipa:"/ˈkɔːnə(r)/", pos:"n.", zh:"角；墙角；街角", unit:"u3"},
-  {en:"bookcase", ipa:"/ˈbʊkkeɪs/", pos:"n.", zh:"书架；书柜", unit:"u3"},
-  {en:"screen", ipa:"/skriːn/", pos:"n.", zh:"屏幕；银幕", unit:"u3"},
-  {en:"at school", ipa:"/æt skuːl/", pos:"短语", zh:"在学校", unit:"u3"},
-  {en:"different from", ipa:"/ˈdɪfrənt frɒm/", pos:"短语", zh:"与……不一样", unit:"u3"},
-  {en:"modern", ipa:"/ˈmɒdn/", pos:"adj.", zh:"现代的；当代的", unit:"u3"},
-  {en:"do exercises", ipa:"/duː ˈeksəsaɪzɪz/", pos:"短语", zh:"做体操", unit:"u3"},
-  {en:"amazing", ipa:"/əˈmeɪzɪŋ/", pos:"adj.", zh:"令人惊奇的", unit:"u3"},
-  {en:"raise", ipa:"/reɪz/", pos:"v.", zh:"使升高；提高", unit:"u3"},
-  {en:"flag", ipa:"/flæɡ/", pos:"n.", zh:"旗；旗帜", unit:"u3"},
-  {en:"most", ipa:"/məʊst/", pos:"adj./pron./adv.", zh:"大多数；最多；最", unit:"u3"},
-  {en:"change", ipa:"/tʃeɪndʒ/", pos:"v. & n.", zh:"改变；变化", unit:"u3"},
-  {en:"seat", ipa:"/siːt/", pos:"n.", zh:"座位", unit:"u3"},
-  {en:"delicious", ipa:"/dɪˈlɪʃəs/", pos:"adj.", zh:"美味的；可口的", unit:"u3"},
-  {en:"How about …?", ipa:"/haʊ əˈbaʊt/", pos:"短语", zh:"……怎么样；如何", unit:"u3"},
-  {en:"yours", ipa:"/jɔːz/", pos:"pron.", zh:"你的；您的", unit:"u3"},
-  {en:"send", ipa:"/send/", pos:"v.", zh:"发送；邮寄", unit:"u3"},
-  {en:"similar", ipa:"/ˈsɪmələ(r)/", pos:"adj.", zh:"类似的；相像的", unit:"u3"},
-  {en:"be similar to", ipa:"/biː ˈsɪmələ(r) tuː/", pos:"短语", zh:"与……类似", unit:"u3"},
-  {en:"sound", ipa:"/saʊnd/", pos:"v. / n.", zh:"听起来；声音", unit:"u3"},
-  {en:"bye for now", ipa:"/baɪ fɔː naʊ/", pos:"短语", zh:"再见", unit:"u3"},
-
-  // Unit 4 My Favourite Subject
-  {en:"biology", ipa:"/baɪˈɒlədʒi/", pos:"n.", zh:"生物学", unit:"u4"},
-  {en:"IT", ipa:"/ˌaɪ ˈtiː/", pos:"abbr.", zh:"信息技术", unit:"u4"},
-  {en:"geography", ipa:"/dʒiˈɒɡrəfi/", pos:"n.", zh:"地理(学)", unit:"u4"},
-  {en:"history", ipa:"/ˈhɪstri/", pos:"n.", zh:"历史；历史课", unit:"u4"},
-  {en:"boring", ipa:"/ˈbɔːrɪŋ/", pos:"adj.", zh:"乏味的；令人生厌的", unit:"u4"},
-  {en:"useful", ipa:"/ˈjuːsfl/", pos:"adj.", zh:"有用的；有益的", unit:"u4"},
-  {en:"exciting", ipa:"/ɪkˈsaɪtɪŋ/", pos:"adj.", zh:"令人激动的；使人兴奋的", unit:"u4"},
-  {en:"past", ipa:"/pɑːst/", pos:"n. / adj. / prep.", zh:"过去；过去的；在……之后", unit:"u4"},
-  {en:"number", ipa:"/ˈnʌmbə(r)/", pos:"n.", zh:"数字；号码", unit:"u4"},
-  {en:"reason", ipa:"/ˈriːzn/", pos:"n.", zh:"原因；理由", unit:"u4"},
-  {en:"remember", ipa:"/rɪˈmembə(r)/", pos:"v.", zh:"记住；记起", unit:"u4"},
-  {en:"as", ipa:"/æz/", pos:"prep. / conj.", zh:"如同；作为；当……时", unit:"u4"},
-  {en:"AM (a.m.)", ipa:"/ˌeɪ ˈem/", pos:"abbr.", zh:"上午", unit:"u4"},
-  {en:"PM (p.m.)", ipa:"/ˌpiː ˈem/", pos:"abbr.", zh:"下午；午后", unit:"u4"},
-  {en:"French", ipa:"/frentʃ/", pos:"n. / adj.", zh:"法语；法国的", unit:"u4"},
-  {en:"excellent", ipa:"/ˈeksələnt/", pos:"adj.", zh:"优秀的；极好的", unit:"u4"},
-  {en:"instrument", ipa:"/ˈɪnstrəmənt/", pos:"n.", zh:"器械；工具", unit:"u4"},
-  {en:"singer", ipa:"/ˈsɪŋə(r)/", pos:"n.", zh:"歌手", unit:"u4"},
-  {en:"future", ipa:"/ˈfjuːtʃə(r)/", pos:"n.", zh:"将来；未来", unit:"u4"},
-  {en:"term", ipa:"/tɜːm/", pos:"n.", zh:"学期", unit:"u4"},
-  {en:"problem", ipa:"/ˈprɒbləm/", pos:"n.", zh:"难题；困难", unit:"u4"},
-  {en:"magic", ipa:"/ˈmædʒɪk/", pos:"n. / adj.", zh:"魔法；有魔力的", unit:"u4"},
-  {en:"life", ipa:"/laɪf/", pos:"n.", zh:"生活；生命", unit:"u4"},
-  {en:"scientist", ipa:"/ˈsaɪəntɪst/", pos:"n.", zh:"科学家", unit:"u4"},
-  {en:"good with", ipa:"/ɡʊd wɪð/", pos:"短语", zh:"灵巧的；善于应付……的", unit:"u4"},
-  {en:"help sb with", ipa:"/help ˈsʌmbədi wɪð/", pos:"短语", zh:"帮助某人做(某事)", unit:"u4"},
-  {en:"listen to", ipa:"/ˈlɪsn tuː/", pos:"短语", zh:"听；倾听", unit:"u4"},
-  {en:"good at", ipa:"/ɡʊd æt/", pos:"短语", zh:"擅长", unit:"u4"},
-  {en:"in the future", ipa:"/ɪn ðə ˈfjuːtʃə(r)/", pos:"短语", zh:"将来；未来", unit:"u4"},
-  {en:"work out", ipa:"/wɜːk aʊt/", pos:"短语", zh:"计算出；解决", unit:"u4"},
-  {en:"in class", ipa:"/ɪn klɑːs/", pos:"短语", zh:"课堂上", unit:"u4"},
-
-  // Unit 5 Fun Clubs
-  {en:"club", ipa:"/klʌb/", pos:"n.", zh:"俱乐部；社团", unit:"u5"},
-  {en:"join", ipa:"/dʒɔɪn/", pos:"v.", zh:"参加；加入", unit:"u5"},
-  {en:"choose", ipa:"/tʃuːz/", pos:"v.", zh:"选择；挑选", unit:"u5"},
-  {en:"drama", ipa:"/ˈdrɑːmə/", pos:"n.", zh:"戏剧；戏剧表演", unit:"u5"},
-  {en:"feeling", ipa:"/ˈfiːlɪŋ/", pos:"n.", zh:"感觉；情感", unit:"u5"},
-  {en:"news", ipa:"/njuːz/", pos:"n.", zh:"消息；新闻", unit:"u5"},
-  {en:"musical", ipa:"/ˈmjuːzɪkl/", pos:"adj.", zh:"音乐的；有音乐天赋的", unit:"u5"},
-  {en:"exactly", ipa:"/ɪɡˈzæktli/", pos:"adv.", zh:"正是如此；准确地", unit:"u5"},
-  {en:"drum", ipa:"/drʌm/", pos:"n.", zh:"鼓", unit:"u5"},
-  {en:"ability", ipa:"/əˈbɪləti/", pos:"n.", zh:"能力；才能", unit:"u5"},
-  {en:"paint", ipa:"/peɪnt/", pos:"v. / n.", zh:"用颜料画；油漆；涂料", unit:"u5"},
-  {en:"climb", ipa:"/klaɪm/", pos:"v.", zh:"攀登；爬", unit:"u5"},
-  {en:"more", ipa:"/mɔː(r)/", pos:"adj. & pron.", zh:"更多(的)", unit:"u5"},
-  {en:"act", ipa:"/ækt/", pos:"v. / n.", zh:"扮演；行动；一幕", unit:"u5"},
-  {en:"interested", ipa:"/ˈɪntrəstɪd/", pos:"adj.", zh:"感兴趣的", unit:"u5"},
-  {en:"nature", ipa:"/ˈneɪtʃə(r)/", pos:"n.", zh:"自然界；大自然", unit:"u5"},
-  {en:"beef", ipa:"/biːf/", pos:"n.", zh:"牛肉", unit:"u5"},
-  {en:"soon", ipa:"/suːn/", pos:"adv.", zh:"不久；很快", unit:"u5"},
-  {en:"than", ipa:"/ðæn/", pos:"prep. & conj.", zh:"比", unit:"u5"},
-  {en:"mind", ipa:"/maɪnd/", pos:"n.", zh:"头脑；心思", unit:"u5"},
-  {en:"fall", ipa:"/fɔːl/", pos:"v. & n.", zh:"进入；掉落；跌倒", unit:"u5"},
-  {en:"collect", ipa:"/kəˈlekt/", pos:"v.", zh:"收集；采集", unit:"u5"},
-  {en:"insect", ipa:"/ˈɪnsekt/", pos:"n.", zh:"昆虫", unit:"u5"},
-  {en:"discover", ipa:"/dɪˈskʌvə(r)/", pos:"v.", zh:"发现；发觉", unit:"u5"},
-  {en:"wildlife", ipa:"/ˈwaɪldlaɪf/", pos:"n.", zh:"野生动物；野生生物", unit:"u5"},
-  {en:"musical instrument", ipa:"/ˈmjuːzɪkl ˈɪnstrəmənt/", pos:"短语", zh:"乐器", unit:"u5"},
-  {en:"act out", ipa:"/ækt aʊt/", pos:"短语", zh:"表演", unit:"u5"},
-  {en:"at home", ipa:"/æt həʊm/", pos:"短语", zh:"在家里", unit:"u5"},
-  {en:"be interested in", ipa:"/biː ˈɪntrəstɪd ɪn/", pos:"短语", zh:"对……感兴趣", unit:"u5"},
-  {en:"fall in love with", ipa:"/fɔːl ɪn lʌv wɪð/", pos:"短语", zh:"爱上……", unit:"u5"},
-  {en:"more than", ipa:"/mɔː(r) ðæn/", pos:"短语", zh:"多于", unit:"u5"},
-  {en:"take photos", ipa:"/teɪk ˈfəʊtəʊz/", pos:"短语", zh:"拍照", unit:"u5"},
-  {en:"play Chinese chess", ipa:"/pleɪ ˌtʃaɪˈniːz tʃes/", pos:"短语", zh:"下中国象棋", unit:"u5"},
-
-  // Unit 6 A Day in the Life
-  {en:"shower", ipa:"/ˈʃaʊə(r)/", pos:"n. / v.", zh:"淋浴；洗淋浴", unit:"u6"},
-  {en:"take a shower", ipa:"/teɪk ə ˈʃaʊə(r)/", pos:"短语", zh:"淋浴", unit:"u6"},
-  {en:"get dressed", ipa:"/ɡet drest/", pos:"短语", zh:"穿衣服", unit:"u6"},
-  {en:"brush", ipa:"/brʌʃ/", pos:"v. / n.", zh:"刷；刷子；画笔", unit:"u6"},
-  {en:"tooth", ipa:"/tuːθ/", pos:"n. (pl. teeth)", zh:"牙齿", unit:"u6"},
-  {en:"duty", ipa:"/ˈdjuːti/", pos:"n.", zh:"值班；职责", unit:"u6"},
-  {en:"on duty", ipa:"/ɒn ˈdjuːti/", pos:"短语", zh:"值班", unit:"u6"},
-  {en:"usually", ipa:"/ˈjuːʒuəli/", pos:"adv.", zh:"通常地；一般地", unit:"u6"},
-  {en:"get up", ipa:"/ɡet ʌp/", pos:"短语", zh:"起床；站起", unit:"u6"},
-  {en:"reporter", ipa:"/rɪˈpɔːtə(r)/", pos:"n.", zh:"记者", unit:"u6"},
-  {en:"around", ipa:"/əˈraʊnd/", pos:"prep. & adv.", zh:"大约；环绕；到处", unit:"u6"},
-  {en:"homework", ipa:"/ˈhəʊmwɜːk/", pos:"n.", zh:"家庭作业", unit:"u6"},
-  {en:"go to bed", ipa:"/ɡəʊ tuː bed/", pos:"短语", zh:"上床睡觉", unit:"u6"},
-  {en:"saying", ipa:"/ˈseɪɪŋ/", pos:"n.", zh:"谚语；格言", unit:"u6"},
-  {en:"rise", ipa:"/raɪz/", pos:"v.", zh:"起床；升起；增长", unit:"u6"},
-  {en:"stay", ipa:"/steɪ/", pos:"v.", zh:"停留；待", unit:"u6"},
-  {en:"routine", ipa:"/ruːˈtiːn/", pos:"n.", zh:"常规", unit:"u6"},
-  {en:"restaurant", ipa:"/ˈrestrɒnt/", pos:"n.", zh:"餐馆；餐厅", unit:"u6"},
-  {en:"housework", ipa:"/ˈhaʊswɜːk/", pos:"n.", zh:"家务劳动", unit:"u6"},
-  {en:"while", ipa:"/waɪl/", pos:"n. / conj.", zh:"一段时间；在……期间", unit:"u6"},
-  {en:"weekend", ipa:"/ˌwiːkˈend/", pos:"n.", zh:"周末", unit:"u6"},
-  {en:"daily", ipa:"/ˈdeɪli/", pos:"adj.", zh:"每日的；日常的", unit:"u6"},
-  {en:"daily routine", ipa:"/ˈdeɪli ruːˈtiːn/", pos:"短语", zh:"日常生活", unit:"u6"},
-  {en:"only", ipa:"/ˈəʊnli/", pos:"adv.", zh:"只；仅", unit:"u6"},
-  {en:"break", ipa:"/breɪk/", pos:"n. / v.", zh:"休息；间断；破碎；损坏", unit:"u6"},
-  {en:"finish", ipa:"/ˈfɪnɪʃ/", pos:"v.", zh:"结束；完成", unit:"u6"},
-  {en:"hockey", ipa:"/ˈhɒki/", pos:"n.", zh:"曲棍球", unit:"u6"},
-  {en:"ice hockey", ipa:"/aɪs ˈhɒki/", pos:"短语", zh:"冰球运动", unit:"u6"},
-  {en:"already", ipa:"/ɔːlˈredi/", pos:"adv.", zh:"已经；早已", unit:"u6"},
-  {en:"dark", ipa:"/dɑːk/", pos:"adj.", zh:"昏暗的；深色的", unit:"u6"},
-  {en:"outside", ipa:"/ˌaʊtˈsaɪd/", pos:"adv./adj./prep.", zh:"在外面；外面的；在……外面", unit:"u6"},
-  {en:"prepare", ipa:"/prɪˈpeə(r)/", pos:"v.", zh:"把……预备好；准备", unit:"u6"},
-  {en:"make use of", ipa:"/meɪk juːz ɒv/", pos:"短语", zh:"使用……；利用……", unit:"u6"},
-  {en:"everyday", ipa:"/ˈevrideɪ/", pos:"adj.", zh:"每天的；日常的", unit:"u6"},
-  {en:"Finnish", ipa:"/ˈfɪnɪʃ/", pos:"n. / adj.", zh:"芬兰语；芬兰的", unit:"u6"},
-  {en:"at weekends", ipa:"/æt ˌwiːkˈendz/", pos:"短语", zh:"在周末", unit:"u6"},
-  {en:"prepare sth for", ipa:"/prɪˈpeə(r) ˈsʌmθɪŋ fɔː/", pos:"短语", zh:"为……把某物准备好", unit:"u6"},
-  {en:"quarter", ipa:"/ˈkwɔːtə(r)/", pos:"n.", zh:"一刻钟；四分之一", unit:"u6"},
-  {en:"part", ipa:"/pɑːt/", pos:"n.", zh:"部分", unit:"u6"},
-
-  // Unit 7 Happy Birthday
-  {en:"celebrate", ipa:"/ˈselɪbreɪt/", pos:"v.", zh:"庆祝；庆贺", unit:"u7"},
-  {en:"surprise", ipa:"/səˈpraɪz/", pos:"n. / v.", zh:"惊奇；惊讶；使感到意外", unit:"u7"},
-  {en:"something", ipa:"/ˈsʌmθɪŋ/", pos:"pron.", zh:"某事；某物", unit:"u7"},
-  {en:"sale", ipa:"/seɪl/", pos:"n.", zh:"出售；销售", unit:"u7"},
-  {en:"kilo", ipa:"/ˈkiːləʊ/", pos:"n.", zh:"千克；公斤", unit:"u7"},
-  {en:"yogurt", ipa:"/ˈjɒɡət/", pos:"n.", zh:"酸奶", unit:"u7"},
-  {en:"total", ipa:"/ˈtəʊtl/", pos:"n. / adj.", zh:"总数；合计；总的", unit:"u7"},
-  {en:"price", ipa:"/praɪs/", pos:"n.", zh:"价格", unit:"u7"},
-  {en:"balloon", ipa:"/bəˈluːn/", pos:"n.", zh:"气球", unit:"u7"},
-  {en:"chocolate", ipa:"/ˈtʃɒklət/", pos:"n.", zh:"巧克力", unit:"u7"},
-  {en:"pizza", ipa:"/ˈpiːtsə/", pos:"n.", zh:"比萨饼", unit:"u7"},
-  {en:"list", ipa:"/lɪst/", pos:"v. / n.", zh:"列表；列清单；名单", unit:"u7"},
-  {en:"own", ipa:"/əʊn/", pos:"adj. & pron.", zh:"自己的；本人的", unit:"u7"},
-  {en:"example", ipa:"/ɪɡˈzɑːmpl/", pos:"n.", zh:"例子；范例", unit:"u7"},
-  {en:"for example", ipa:"/fɔː ɪɡˈzɑːmpl/", pos:"短语", zh:"例如", unit:"u7"},
-  {en:"language", ipa:"/ˈlæŋɡwɪdʒ/", pos:"n.", zh:"语言", unit:"u7"},
-  {en:"international", ipa:"/ˌɪntəˈnæʃnəl/", pos:"adj.", zh:"国际的", unit:"u7"},
-  {en:"mark", ipa:"/mɑːk/", pos:"v. / n.", zh:"做记号；纪念；打分；记号", unit:"u7"},
-  {en:"date", ipa:"/deɪt/", pos:"n.", zh:"日期；日子", unit:"u7"},
-  {en:"national", ipa:"/ˈnæʃnəl/", pos:"adj.", zh:"国家的；民族的", unit:"u7"},
-  {en:"found", ipa:"/faʊnd/", pos:"v.", zh:"创建；创立", unit:"u7"},
-  {en:"meaningful", ipa:"/ˈmiːnɪŋfl/", pos:"adj.", zh:"重要的；重大的", unit:"u7"},
-  {en:"make a wish", ipa:"/meɪk ə wɪʃ/", pos:"短语", zh:"许愿", unit:"u7"},
-  {en:"village", ipa:"/ˈvɪlɪdʒ/", pos:"n.", zh:"村庄；村镇", unit:"u7"},
-  {en:"grow", ipa:"/ɡrəʊ/", pos:"v.", zh:"成长；长大；增长", unit:"u7"},
-  {en:"blow", ipa:"/bləʊ/", pos:"v.", zh:"吹；刮", unit:"u7"},
-  {en:"blow out", ipa:"/bləʊ aʊt/", pos:"短语", zh:"吹灭", unit:"u7"},
-  {en:"enjoy", ipa:"/ɪnˈdʒɔɪ/", pos:"v.", zh:"享受……的乐趣；喜欢", unit:"u7"},
-  {en:"height", ipa:"/haɪt/", pos:"n.", zh:"身高；高度", unit:"u7"},
-  {en:"later", ipa:"/ˈleɪtə(r)/", pos:"adv. & adj.", zh:"以后(的)；后来(的)", unit:"u7"},
-  {en:"next time", ipa:"/nekst taɪm/", pos:"短语", zh:"下次", unit:"u7"},
-  {en:"whom", ipa:"/huːm/", pos:"pron.", zh:"谁；什么人", unit:"u7"},
-  {en:"take a photo", ipa:"/teɪk ə ˈfəʊtəʊ/", pos:"短语", zh:"拍照", unit:"u7"},
-  {en:"celebration", ipa:"/ˌselɪˈbreɪʃn/", pos:"n.", zh:"庆典；庆祝(活动)", unit:"u7"},
-  {en:"contact", ipa:"/ˈkɒntækt/", pos:"v. & n.", zh:"联系；联络", unit:"u7"},
-];
-
-/* ============ 状态 ============ */
-const LS_KEY = "pep7_v1_marks";
-const SEL_KEY = "pep7_v1_selected";
-let marks = {}; // en -> "known" | "unknown"
-let selected = new Set(); // 自选模式勾选的英文
-try{ marks = JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ marks = {}; }
-try{ (JSON.parse(localStorage.getItem(SEL_KEY)) || []).forEach(e=>selected.add(e)); }catch(e){}
-
-const POS = [
-  {key:"all", label:"全部词性"},
-  {key:"n", label:"名词"},
-  {key:"v", label:"动词"},
-  {key:"adj", label:"形容词"},
-  {key:"phrase", label:"短语"},
-  {key:"other", label:"其他"},
-];
-function posGroup(w){
-  const p = w.pos;
-  if(p==="短语") return "phrase";
-  if(p.startsWith("n.")) return "n";
-  if(p.startsWith("v.")) return "v";
-  if(p.startsWith("adj")) return "adj";
-  return "other";
-}
-
-let currentUnit = "all";
-let currentPos = "all";
-let reviewOnly = false;
-let customMode = false; // 自选模式
-let deck = [];      // 当前展示的词索引（指向 WORDS）
-let pos = 0;
-let flipped = false;
-let panelFilter = "";
-let panelPos = "all";
-const LS_FRONT = "pep7_v1_front";
-let frontLang = localStorage.getItem(LS_FRONT)==="zh" ? "zh" : "en";
-let currentWord = "";
-
-const $ = id => document.getElementById(id);
-const unitLabel = k => (UNITS.find(u=>u.key===k)||{}).label || k;
-
-/* ============ 渲染单元标签 ============ */
-function renderTabs(){
-  const tabs = $("tabs");
-  tabs.innerHTML = "";
-  UNITS.forEach(u=>{
-    const b = document.createElement("button");
-    b.className = "tab" + (u.key===currentUnit ? " active" : "");
-    b.textContent = u.label;
-    b.onclick = ()=>{ currentUnit = u.key; customMode=false; renderTabs(); updateChip(); buildDeck(); };
-    tabs.appendChild(b);
-  });
-}
-
-/* ============ 词性分类标签 ============ */
-function renderPosTabs(){
-  const box = $("posTabs");
-  box.innerHTML = "";
-  POS.forEach(p=>{
-    const b = document.createElement("button");
-    b.className = "tab" + (p.key===currentPos ? " active" : "");
-    b.textContent = p.label;
-    b.onclick = ()=>{ currentPos = p.key; renderPosTabs(); buildDeck(); };
-    box.appendChild(b);
-  });
-}
-
-/* ============ 构建词堆 ============ */
-function buildDeck(){
-  deck = WORDS.map((w,i)=>i).filter(i=>{
-    const w = WORDS[i];
-    if(customMode && !selected.has(w.en)) return false;
-    if(!customMode && currentUnit!=="all" && w.unit!==currentUnit) return false;
-    if(currentPos!=="all" && posGroup(w)!==currentPos) return false;
-    if(reviewOnly && marks[w.en]!=="unknown") return false;
-    return true;
-  });
-  pos = 0;
-  flipped = false;
-  renderCard();
-  updateStats();
-}
-
-/* ============ 自选模式提示条 ============ */
-function updateChip(){
-  const chip = $("customChip");
-  if(customMode){ chip.style.display="flex"; $("chipCount").textContent = selected.size; }
-  else chip.style.display = "none";
-}
-
-/* ============ 语音朗读 ============ */
-let voices = [];
-let audioEl = null;
-function loadVoices(){ if("speechSynthesis" in window) voices = speechSynthesis.getVoices(); }
-if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-
-function tts(text){
-  if(!("speechSynthesis" in window) || !speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.85;
-  const v = voices.find(v=>/^en/i.test(v.lang));
-  if(v) u.voice = v;
-  speechSynthesis.speak(u);
-}
-
-// 特殊字符单词的本地文件名映射
-const FILE_MAP = {
-  "a lot of / lots of": "a lot of_or lots of.mp3",
-  "How about …?": "How about ....mp3"
-};
-
-function localFileFor(text){
-  if(FILE_MAP[text]) return "audio/" + FILE_MAP[text];
-  // 检查是否有本地 mp3
-  return "audio/" + text + ".mp3";
-}
-
-function speak(text){
-  if(!text) return;
-  try{
-    if(!audioEl) audioEl = new Audio();
-    // 优先本地 MP3
-    audioEl.src = localFileFor(text);
-    audioEl.play().catch(()=>{
-      // 本地失败 → 在线有道词典
-      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
-      audioEl.play().catch(()=>tts(text));
-    });
-  }catch(e){ tts(text); }
-}
-
-/* ============ 正面语言 ============ */
-function applyFrontLang(){
-  $("frontEn").classList.toggle("on", frontLang==="en");
-  $("frontZh").classList.toggle("on", frontLang==="zh");
-  flipped = frontLang==="zh";
-  document.body.classList.toggle("zh-mode", frontLang==="zh");
-}
-
-/* ============ 深浅色主题 ============ */
-const LS_THEME = "pep7_v1_theme";
-let theme = localStorage.getItem(LS_THEME)==="dark" ? "dark" : "light";
-function applyTheme(){
-  document.body.classList.toggle("dark", theme==="dark");
-  $("themeToggle").textContent = theme==="dark" ? "☀️" : "🌙";
-}
-$("themeToggle").onclick = ()=>{
-  theme = theme==="dark" ? "light" : "dark";
-  localStorage.setItem(LS_THEME, theme);
-  applyTheme();
-};
-
-/* ============ 渲染卡片 ============ */
-function renderCard(){
-  const card = $("card");
-  card.classList.toggle("flipped", flipped);
-  if(deck.length===0){
-    $("empty").style.display = "flex";
-    card.style.display = "none";
-    $("counter").textContent = "0 / 0";
-    $("progressTxt").textContent = "0 / 0";
-    $("bar").style.width = "0%";
-    return;
-  }
-  $("empty").style.display = "none";
-  card.style.display = "flex";
-
-  const w = WORDS[deck[pos]];
-  currentWord = w.en;
-  $("frontUnit").textContent = unitLabel(w.unit);
-  $("frontWord").textContent = w.en;
-  $("frontIpa").textContent = w.ipa;
-  $("frontPos").textContent = w.pos;
-  $("backUnit").textContent = unitLabel(w.unit);
-  $("backWord").textContent = w.en;
-  $("backZh").textContent = w.zh;
-
-  $("counter").textContent = `${pos+1} / ${deck.length}`;
-  $("progressTxt").textContent = `${pos+1} / ${deck.length}`;
-  $("bar").style.width = (deck.length? ((pos+1)/deck.length*100) : 0) + "%";
-}
-
-/* ============ 标记 ============ */
-function saveMarks(){ localStorage.setItem(LS_KEY, JSON.stringify(marks)); }
-function mark(state){
-  if(deck.length===0) return;
-  const w = WORDS[deck[pos]];
-  if(state==="known"){ marks[w.en] = "known"; }
-  else { marks[w.en] = "unknown"; }
-  saveMarks();
-  next();
-  updateStats();
-}
-function next(){ if(pos<deck.length-1){ pos++; flipped=frontLang==="zh"; renderCard(); } }
-function prev(){ if(pos>0){ pos--; flipped=frontLang==="zh"; renderCard(); } }
-
-function updateStats(){
-  let k=0,u=0;
-  WORDS.forEach(w=>{ if(marks[w.en]==="known")k++; else if(marks[w.en]==="unknown")u++; });
-  $("statKnown").textContent = k;
-  $("statUnknown").textContent = u;
-  $("statTotal").textContent = WORDS.length;
-}
-
-/* ============ 事件 ============ */
-$("card").addEventListener("click", ()=>{ flipped=!flipped; renderCard(); });
-$("next").onclick = next;
-$("prev").onclick = prev;
-$("markKnown").onclick = ()=>mark("known");
-$("markUnknown").onclick = ()=>mark("unknown");
-
-/* 正面语言切换 */
-$("frontEn").onclick = ()=>{ frontLang="en"; localStorage.setItem(LS_FRONT,frontLang); applyFrontLang(); renderCard(); };
-$("frontZh").onclick = ()=>{ frontLang="zh"; localStorage.setItem(LS_FRONT,frontLang); applyFrontLang(); renderCard(); };
-
-/* 朗读按钮（不触发翻面） */
-$("frontSpeak").onclick = e=>{ e.stopPropagation(); speak(currentWord); };
-$("backSpeak").onclick = e=>{ e.stopPropagation(); speak(currentWord); };
-
-$("shuffle").onclick = ()=>{
-  for(let i=deck.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [deck[i],deck[j]]=[deck[j],deck[i]];
-  }
-  pos=0; flipped=false; renderCard();
-};
-
-$("reviewOnly").onclick = ()=>{
-  reviewOnly=!reviewOnly;
-  $("reviewOnly").classList.toggle("on", reviewOnly);
-  buildDeck();
-};
-
-$("reset").onclick = ()=>{
-  marks={}; saveMarks(); updateStats(); buildDeck();
-};
-
-/* ============ 自选单词面板 ============ */
-function saveSelected(){ localStorage.setItem(SEL_KEY, JSON.stringify([...selected])); }
-
-function visibleWords(){
-  const q = panelFilter.trim().toLowerCase();
-  return WORDS.filter(w=>{
-    if(q && !(w.en.toLowerCase().includes(q) || w.zh.toLowerCase().includes(q))) return false;
-    if(panelPos!=="all" && posGroup(w)!==panelPos) return false;
-    return true;
-  });
-}
-
-function renderPanelPosTabs(){
-  const box = $("panelPosTabs");
-  box.innerHTML = "";
-  POS.forEach(p=>{
-    const b = document.createElement("button");
-    b.className = "tab" + (p.key===panelPos ? " active" : "");
-    b.textContent = p.label;
-    b.onclick = ()=>{ panelPos = p.key; renderPanelPosTabs(); renderPanel(); };
-    box.appendChild(b);
-  });
-}
-
-function panelItem(w){
-  const row = document.createElement("div");
-  row.className = "panel-item";
-  row.innerHTML = `<input type="checkbox" ${selected.has(w.en)?"checked":""}>
-    <div class="pi-main"><div class="pi-en"></div><div class="pi-zh"></div></div>`;
-  row.querySelector(".pi-en").textContent = w.en;
-  row.querySelector(".pi-zh").textContent = w.zh + "  " + w.ipa;
-  const box = row.querySelector("input");
-  box.onchange = e=>{
-    if(e.target.checked) selected.add(w.en); else selected.delete(w.en);
-    saveSelected(); $("panelCount").textContent = selected.size;
-  };
-  row.onclick = e=>{ if(e.target!==box){ box.checked=!box.checked; box.onchange({target:box}); } };
-  return row;
-}
-
-function renderPanel(){
-  const list = $("panelList");
-  list.innerHTML = "";
-  const words = visibleWords();
-  UNITS.filter(u=>u.key!=="all").forEach(u=>{
-    const group = words.filter(w=>w.unit===u.key);
-    if(!group.length) return;
-    const title = document.createElement("div");
-    title.className = "panel-group-title";
-    title.textContent = u.label;
-    list.appendChild(title);
-    group.forEach(w=>list.appendChild(panelItem(w)));
-  });
-  if(!words.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "没有匹配的单词";
-    list.appendChild(empty);
-  }
-  $("panelCount").textContent = selected.size;
-}
-
-function openPanel(){
-  $("panelMask").style.display = "block";
-  $("panelBox").style.display = "flex";
-  renderPanelPosTabs();
-  renderPanel();
-}
-function closePanel(){
-  $("panelMask").style.display = "none";
-  $("panelBox").style.display = "none";
-}
-
-$("pickWords").onclick = openPanel;
-$("panelClose").onclick = closePanel;
-$("panelCancel").onclick = closePanel;
-$("panelMask").onclick = closePanel;
-$("panelSearch").oninput = e=>{ panelFilter = e.target.value; renderPanel(); };
-
-$("panelAll").onclick = ()=>{
-  visibleWords().forEach(w=>selected.add(w.en));
-  saveSelected(); renderPanel();
-};
-$("panelClear").onclick = ()=>{
-  visibleWords().forEach(w=>selected.delete(w.en));
-  saveSelected(); renderPanel();
-};
-$("panelStart").onclick = ()=>{
-  if(selected.size===0){ alert("先勾选至少一个单词哦"); return; }
-  customMode = true;
-  closePanel();
-  updateChip();
-  buildDeck();
-};
-$("chipExit").onclick = ()=>{
-  customMode = false;
-  updateChip();
-  buildDeck();
-};
-
-/* 键盘左右切换（电脑端） */
-document.addEventListener("keydown", e=>{
-  if(e.key==="ArrowRight") next();
-  if(e.key==="ArrowLeft") prev();
-  if(e.key===" "){ e.preventDefault(); flipped=!flipped; renderCard(); }
-});
-
-/* ============ 启动 ============ */
-renderTabs();
-renderPosTabs();
-updateChip();
-applyFrontLang();
+const LS_THEME="pep_card_theme";
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let theme=LS.get(LS_THEME)==="dark"?"dark":"light";
+function applyTheme(){document.body.classList.toggle("dark",theme==="dark");$("themeToggle").textContent=theme==="dark"?"☀️":"🌙";}
+const $=id=>document.getElementById(id);
+$("themeToggle").onclick=()=>{theme=theme==="dark"?"light":"dark";LS.set(LS_THEME,theme);applyTheme();};
 applyTheme();
-buildDeck();
 </script>
 </body>
 </html>
