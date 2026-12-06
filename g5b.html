@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -2783,16 +2783,12 @@ function tts(text){
 
 function speak(text){
   if(!text) return;
+  // 优先在线词典 mp3（内置网页视图也能播），失败再用浏览器语音
   try{
     if(!audioEl) audioEl = new Audio();
-    const fileSafe = text.replace(/[\\/:*?"<>|]/g, "_");
-    audioEl.src = "audio/" + fileSafe + ".mp3";
-    audioEl.play().catch(()=>{
-      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
-      audioEl.play().catch(()=>tts(text));
-    });
+    audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
+    audioEl.play().catch(()=>tts(text));
   }catch(e){ tts(text); }
-}
 }
 
 /* ============ 正面语言 ============ */
